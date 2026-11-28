@@ -1,6 +1,7 @@
 ---
 layout: page
 title: "CV"
+description: "CV of Min Cai (蔡旻), PhD student at the University of Alberta. M.S., Shenzhen University; B.A. in Translation, Beijing Language and Culture University; research intern at Baidu and Z.ai."
 permalink: /cv/
 redirect_from:
   - /resume

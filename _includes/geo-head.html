@@ -5,12 +5,12 @@
 <meta property="og:type" content="{% if page.url == "/" %}profile{% else %}website{% endif %}">
 <meta property="og:site_name" content="{{ site.name }}">
 <meta property="og:title" content="{{ geo_title }}">
-<meta property="og:description" content="{{ site.description }}">
+<meta property="og:description" content="{{ page.description | default: site.description }}">
 <meta property="og:url" content="{{ geo_url }}">
 <meta property="og:image" content="{{ site.url }}/images/profile.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{{ geo_title }}">
-<meta name="twitter:description" content="{{ site.description }}">
+<meta name="twitter:description" content="{{ page.description | default: site.description }}">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -65,4 +65,12 @@
   ]
 }
 </script>
+{% endif %}
+{% if page.citation_title %}
+<!-- Google Scholar (Highwire Press) tags for this paper -->
+<meta name="citation_title" content="{{ page.citation_title }}">
+{% for author in page.citation_authors %}<meta name="citation_author" content="{{ author }}">
+{% endfor %}<meta name="citation_publication_date" content="{{ page.citation_date }}">
+{% if page.citation_conference %}<meta name="citation_conference_title" content="{{ page.citation_conference }}">
+{% endif %}<meta name="citation_pdf_url" content="{{ page.citation_pdf_url }}">
 {% endif %}
