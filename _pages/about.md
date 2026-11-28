@@ -16,6 +16,10 @@ I have broad interests in ML and NLP, particularly in understanding the mechanis
 <div class="news-list">
   <div class="news-item">
     <span class="news-date">Nov 2026</span>
+    <span class="news-text">Heading to Sydney for <strong>NeurIPS 2026</strong> (EAU oral at the <a href="https://meta-agents-workshop.github.io">Meta-Agent Workshop</a>, Dec 11). Feel free to reach out if you'd like to meet up!</span>
+  </div>
+  <div class="news-item">
+    <span class="news-date">Nov 2026</span>
     <span class="news-text"><a href="https://www.alphaxiv.org/abs/2610.16523">EAU</a> accepted as an <strong>Oral</strong> (top 2% of submissions) at the <a href="https://meta-agents-workshop.github.io">Meta-Agent Workshop</a> @ <strong>NeurIPS 2026</strong>.</span>
   </div>
   <div class="news-item">
