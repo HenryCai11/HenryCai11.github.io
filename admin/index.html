@@ -167,6 +167,8 @@
     .pi-badge { font-size: .62rem; font-weight: 600; padding: 1px 5px; border-radius: 999px; flex-shrink: 0; }
     .pi-badge.wip  { color: var(--accent-h); background: var(--accent-soft); }
     .pi-badge.open { color: #2F7D4F; background: #E7F2EC; }
+    .pi-badge.draft    { color: var(--text-muted); background: var(--bg); border: 1px dashed var(--border); }
+    .pi-badge.unlisted { color: #8A6D1F; background: #FBF3DC; }
 
     .pi-del {
       opacity: 0; flex-shrink: 0;
@@ -211,6 +213,7 @@
     #m-date  { width: 130px; flex-shrink: 0; }
     #m-tags  { flex: 1; min-width: 0; }
     #m-status { flex-shrink: 0; }
+    #m-vis    { flex-shrink: 0; }
     #m-pass  { width: 150px; flex-shrink: 0; }
 
     /* Second toolbar row (projects: public summary) */
@@ -355,6 +358,11 @@
             <input id="m-title" type="text" placeholder="Title" autocomplete="off">
             <input id="m-date"  type="date">
             <input id="m-tags"  type="text" placeholder="tags, comma-separated">
+            <select id="m-vis" title="Published: on the blog list. Unlisted: reachable by link only. Draft: not built into the site.">
+              <option value="draft">Draft</option>
+              <option value="unlisted">Unlisted</option>
+              <option value="published">Published</option>
+            </select>
             <select id="m-status">
               <option value="Open-sourced">Open-sourced</option>
               <option value="WIP">WIP</option>
@@ -540,6 +548,7 @@ function applyMode() {
   const isProj = mode === 'projects';
   document.getElementById('new-label').textContent = isProj ? 'New Project' : 'New Post';
   document.getElementById('m-tags').style.display    = isProj ? 'none' : '';
+  document.getElementById('m-vis').style.display     = isProj ? 'none' : '';
   document.getElementById('m-status').style.display  = isProj ? '' : 'none';
   document.getElementById('proj-row').style.display  = isProj ? 'block' : 'none';
   applyStatusVisibility();
@@ -552,6 +561,7 @@ function applyStatusVisibility() {
 }
 
 document.getElementById('m-status').addEventListener('change', () => { applyStatusVisibility(); dirty = true; });
+document.getElementById('m-vis').addEventListener('change', () => { dirty = true; });
 
 /* ── Load list ──────────────────────────────────────────── */
 async function loadPosts() {
@@ -579,9 +589,27 @@ async function loadPosts() {
       })).sort((a, b) => a.slug.localeCompare(b.slug));
     }
     renderList();
+    if (mode === 'posts' && posts.length) loadVisibility(posts);
   } catch (e) {
     listEl.innerHTML = `<div class="list-msg" style="color:var(--danger)">Error: ${e.message}</div>`;
   }
+}
+
+/* Read each post's front matter to badge drafts / unlisted posts in the list */
+async function loadVisibility(list) {
+  await Promise.all(list.map(async p => {
+    try {
+      const data = await gh('GET', `/repos/${OWNER}/${REPO}/contents/${p.path}`);
+      p.vis = visOf(parseFM(dec(data.content.replace(/\n/g, ''))).meta);
+    } catch (e) { /* leave unbadged */ }
+  }));
+  if (list === posts) renderList();
+}
+
+function visOf(meta) {
+  if (meta.published === 'false') return 'draft';
+  if (meta.hidden === 'true') return 'unlisted';
+  return 'published';
 }
 
 function renderList() {
@@ -594,7 +622,7 @@ function renderList() {
     <div class="post-item${cur && cur.name === p.name ? ' active' : ''}" data-i="${i}"
          onclick="openPost(${i})">
       <div class="pi-info">
-        <div class="pi-title">${esc(p.slug)}</div>
+        <div class="pi-title">${esc(p.slug)}${p.vis === 'draft' ? '<span class="pi-badge draft">Draft</span>' : p.vis === 'unlisted' ? '<span class="pi-badge unlisted">Unlisted</span>' : ''}</div>
         ${p.date ? `<div class="pi-date">${p.date}</div>` : ''}
       </div>
       <button class="pi-del" title="Delete" onclick="delPost(event,${i})">×</button>
@@ -639,6 +667,7 @@ document.getElementById('new-btn').addEventListener('click', () => {
   document.getElementById('m-title').value = '';
   document.getElementById('m-date').value  = today;
   document.getElementById('m-tags').value  = '';
+  document.getElementById('m-vis').value   = 'draft';
   document.getElementById('m-summary').value = '';
   document.getElementById('m-pass').value  = '';
   document.getElementById('m-status').value = 'Open-sourced';
@@ -672,6 +701,7 @@ function fillEditor(raw) {
     ? tagsRaw.slice(1,-1).split(',').map(t => t.trim()).filter(Boolean)
     : (meta._tagsArr || []);
   document.getElementById('m-tags').value  = tagArr.join(', ');
+  document.getElementById('m-vis').value   = visOf(meta);
   document.getElementById('md-area').value = body.replace(/^\n+/, '');
   updatePreview();
   updateCharCount();
@@ -763,6 +793,9 @@ async function buildContent() {
     const tagList = tags.split(',').map(t => t.trim()).filter(Boolean);
     fm += `\ntags:\n` + tagList.map(t => `  - ${t}`).join('\n');
   }
+  const vis = document.getElementById('m-vis').value;
+  if (vis === 'draft')    fm += `\npublished: false`;
+  if (vis === 'unlisted') fm += `\nhidden: true\nsitemap: false`;
   fm += `\npermalink: ${perm}\n---\n\n${body}`;
   return { fm, title, date, slug, filename: `${date}-${slug}.md` };
 }

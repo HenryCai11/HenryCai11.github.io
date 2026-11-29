@@ -5,6 +5,7 @@ tags:
   - speedrun
   - induction head
   - interpretability
+published: false
 permalink: /posts/2026/11/a-speedrun-for-induction-head/
 ---
 
