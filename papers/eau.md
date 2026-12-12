@@ -17,7 +17,7 @@ citation_pdf_url: "https://arxiv.org/pdf/2610.16523"
 
 # EAU: Environment-Agent-User Co-evolution for Training User-Centric Agents
 
-**arXiv 2026** · [arXiv:2610.16523](https://arxiv.org/abs/2610.16523) · Oral (top 2% of submissions), [Meta-Agent Workshop](https://meta-agents-workshop.github.io) @ NeurIPS 2026
+**arXiv 2026** · [arXiv:2610.16523](https://arxiv.org/abs/2610.16523) · Best Paper Award & Oral (top 2% of submissions), [Meta-Agent Workshop](https://meta-agents-workshop.github.io) @ NeurIPS 2026
 
 A meta-agent that co-evolves the environment, the agent, and the simulated user to train user-centric LLM agents.
 

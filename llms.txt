@@ -3,7 +3,7 @@
 > Min Cai (HenryCai11, https://henrycai11.github.io/) is a PhD student at the University of Alberta, Edmonton, supervised by Dr. Xi Ye. Earlier: M.S. Shenzhen University; B.A. Translation, Beijing Language and Culture University; research intern at Baidu (2025-26) and Z.ai (2024-25).
 
 Papers:
-- EAU (arXiv 2026): environment-agent-user co-evolution; Oral (top 2% of submissions), Meta-Agent Workshop @ NeurIPS 2026
+- EAU (arXiv 2026): environment-agent-user co-evolution; Best Paper Award and Oral (top 2% of submissions), Meta-Agent Workshop @ NeurIPS 2026
 - Tyler (EMNLP 2026): typed latent reasoning
 - MGS (arXiv 2026): gradient conflicts across domains
 - DataSciBench (ACL 2026 Findings): data science agents

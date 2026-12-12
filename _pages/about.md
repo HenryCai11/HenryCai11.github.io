@@ -15,6 +15,10 @@ I have broad interests in ML and NLP, particularly in understanding the mechanis
 
 <div class="news-list">
   <div class="news-item">
+    <span class="news-date">Dec 2026</span>
+    <span class="news-text"><a href="https://www.alphaxiv.org/abs/2610.16523">EAU</a> received the <strong>Best Paper Award</strong> at the <a href="https://meta-agents-workshop.github.io">Meta-Agent Workshop</a> @ <strong>NeurIPS 2026</strong>!</span>
+  </div>
+  <div class="news-item">
     <span class="news-date">Nov 2026</span>
     <span class="news-text">Heading to Sydney for <strong>NeurIPS 2026</strong> (EAU oral at the <a href="https://meta-agents-workshop.github.io">Meta-Agent Workshop</a>, Dec 11). Feel free to reach out if you'd like to meet up!</span>
   </div>
@@ -104,7 +108,7 @@ I have broad interests in ML and NLP, particularly in understanding the mechanis
         <div class="ptree-leaf">
           <span class="ptree-leaf-venue">arXiv 2026</span>
           <a class="ptree-leaf-title" href="https://www.alphaxiv.org/abs/2610.16523" target="_blank" rel="noopener">EAU: Environment-Agent-User Co-evolution for Training User-Centric Agents</a>
-          <span class="ptree-leaf-award">★ Oral (top 2% of submissions) — <a href="https://meta-agents-workshop.github.io" target="_blank" rel="noopener">Meta-Agent Workshop</a> @ NeurIPS 2026</span>
+          <span class="ptree-leaf-award">★ Best Paper Award &amp; Oral (top 2% of submissions) — <a href="https://meta-agents-workshop.github.io" target="_blank" rel="noopener">Meta-Agent Workshop</a> @ NeurIPS 2026</span>
         </div>
       </div>
     </div>
