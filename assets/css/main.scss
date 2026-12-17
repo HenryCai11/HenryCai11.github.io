@@ -1232,6 +1232,12 @@ html.theme-night {
   padding-right: 0;
 }
 
+/* Phones: stack the wide tree's branches like the other trees */
+@media (max-width: 700px) {
+  .ptree-wide .ptree-branches { flex-direction: column; gap: 0.85rem; }
+  .ptree-wide .ptree-branch   { padding: 0 0 0 2rem; }
+}
+
 /* SVG vine overlay — drawn by JS */
 .ptree-svg {
   position: absolute;

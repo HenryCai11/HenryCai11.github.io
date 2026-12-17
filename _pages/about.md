@@ -16,6 +16,10 @@ I have broad interests in ML and NLP, particularly in understanding the mechanis
 <div class="news-list">
   <div class="news-item">
     <span class="news-date">Dec 2026</span>
+    <span class="news-text"><a href="https://arxiv.org/abs/2610.34272">DoubleFree</a> accepted to <strong>ICLR 2027</strong>.</span>
+  </div>
+  <div class="news-item">
+    <span class="news-date">Dec 2026</span>
     <span class="news-text"><a href="https://www.alphaxiv.org/abs/2610.16523">EAU</a> received the <strong>Best Paper Award</strong> at the <a href="https://meta-agents-workshop.github.io">Meta-Agent Workshop</a> @ <strong>NeurIPS 2026</strong>!</span>
   </div>
   <div class="news-item">
@@ -169,6 +173,16 @@ I have broad interests in ML and NLP, particularly in understanding the mechanis
         <div class="ptree-leaf">
           <span class="ptree-leaf-venue">EMNLP 2026</span>
           <a class="ptree-leaf-title" href="https://arxiv.org/abs/2606.16360" target="_blank" rel="noopener">Tyler: Typed Latent Reasoning for Language Models — When to Think, What to Compute, and How Much to Allocate</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ptree-branch">
+      <div class="ptree-cat-label">Efficient Post-Training</div>
+      <div class="ptree-leaves">
+        <div class="ptree-leaf">
+          <span class="ptree-leaf-venue">ICLR 2027</span>
+          <a class="ptree-leaf-title" href="https://arxiv.org/abs/2610.34272" target="_blank" rel="noopener">DoubleFree: Exploiting Exploration History for Rollout-Free Multi-Task LLMs Training</a>
         </div>
       </div>
     </div>
